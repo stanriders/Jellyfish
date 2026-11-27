@@ -16,7 +16,8 @@ public partial class AmbientOcclusion : ScreenspaceEffect
     [ConVar("mat_gtao_enabled", true)]
     private partial bool Enabled { get; set; }
 
-    public AmbientOcclusion() : base("Gtao", SizedInternalFormat.R8, new Shaders.AmbientOcclusion())
+
+    public AmbientOcclusion() : base("Gtao", new Shaders.AmbientOcclusion(), SizedInternalFormat.R8, filterMode: TextureMinFilter.Linear)
     {
         Priority = 0;
     }
@@ -42,7 +43,7 @@ public partial class AmbientOcclusion : ScreenspaceEffect
 
 public class AmbientOcclusionBlurX : ScreenspaceEffect
 {
-    public AmbientOcclusionBlurX() : base("GtaoBlurX", SizedInternalFormat.R8, new Blur("_rt_Gtao", Blur.Direction.Horizontal, Blur.Size.Blur5))
+    public AmbientOcclusionBlurX() : base("GtaoBlurX", new Blur("_rt_Gtao", Blur.Direction.Horizontal, Blur.Size.Blur5), SizedInternalFormat.R8, filterMode: TextureMinFilter.Linear)
     {
         Priority = 1;
     }
@@ -50,7 +51,7 @@ public class AmbientOcclusionBlurX : ScreenspaceEffect
 
 public class AmbientOcclusionBlurY : ScreenspaceEffect
 {
-    public AmbientOcclusionBlurY() : base("GtaoBlurY", SizedInternalFormat.R8, new Blur("_rt_GtaoBlurX", Blur.Direction.Vertical, Blur.Size.Blur5))
+    public AmbientOcclusionBlurY() : base("GtaoBlurY", new Blur("_rt_GtaoBlurX", Blur.Direction.Vertical, Blur.Size.Blur5), SizedInternalFormat.R8)
     {
         Priority = 2;
     }

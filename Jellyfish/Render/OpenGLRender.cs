@@ -96,8 +96,8 @@ public partial class OpenGLRender : IRender
             {
                 Name = "_rt_Color",
                 WrapMode = TextureWrapMode.ClampToEdge,
-                MinFiltering = TextureMinFilter.Nearest,
-                MagFiltering = TextureMagFilter.Nearest,
+                MinFiltering = TextureMinFilter.Linear,
+                MagFiltering = TextureMagFilter.Linear,
                 InternalFormat = SizedInternalFormat.Rgb16f
             }
         });

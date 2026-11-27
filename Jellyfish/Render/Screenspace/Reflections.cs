@@ -10,7 +10,7 @@ public partial class Reflections : ScreenspaceEffect
     [ConVar("mat_sslr_enabled", true)]
     private partial bool Enabled { get; set; }
 
-    public Reflections() : base("Reflections", SizedInternalFormat.Rgba16f, new ScreenspaceReflections())
+    public Reflections() : base("Reflections", new ScreenspaceReflections(), SizedInternalFormat.Rgba16f, filterMode: TextureMinFilter.Linear)
     {
         Priority = 0;
     }
@@ -33,7 +33,7 @@ public partial class Reflections : ScreenspaceEffect
 }
 public class ReflectionsBlurX : ScreenspaceEffect
 {
-    public ReflectionsBlurX() : base("ReflectionsBlurX", SizedInternalFormat.Rgba16f, new Blur("_rt_Reflections", Blur.Direction.Horizontal, Blur.Size.Blur9))
+    public ReflectionsBlurX() : base("ReflectionsBlurX", new Blur("_rt_Reflections", Blur.Direction.Horizontal, Blur.Size.Blur9), SizedInternalFormat.Rgba16f, filterMode: TextureMinFilter.Linear)
     {
         Priority = 1;
     }
@@ -41,7 +41,7 @@ public class ReflectionsBlurX : ScreenspaceEffect
 
 public class ReflectionsBlurY : ScreenspaceEffect
 {
-    public ReflectionsBlurY() : base("ReflectionsBlurY", SizedInternalFormat.Rgba16f, new Blur("_rt_ReflectionsBlurX", Blur.Direction.Vertical, Blur.Size.Blur9))
+    public ReflectionsBlurY() : base("ReflectionsBlurY", new Blur("_rt_ReflectionsBlurX", Blur.Direction.Vertical, Blur.Size.Blur9), SizedInternalFormat.Rgba16f)
     {
         Priority = 2;
     }

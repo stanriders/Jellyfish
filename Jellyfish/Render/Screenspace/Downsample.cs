@@ -4,79 +4,22 @@ namespace Jellyfish.Render.Screenspace;
 
 public class Downsample : ScreenspaceEffect
 {
-    public Downsample() : base(new RenderTargetParams
-    {
-        Width = Engine.MainViewport.Size.X / 2,
-        Heigth = Engine.MainViewport.Size.Y / 2,
-        TextureParams = new TextureParams
-        {
-            Name = "_rt_Downsample",
-            WrapMode = TextureWrapMode.ClampToEdge,
-            MinFiltering = TextureMinFilter.Linear,
-            MagFiltering = TextureMagFilter.Linear,
-            InternalFormat = SizedInternalFormat.Rgb16f
-        }
-    }, new Shaders.Downsample("_rt_Color"))
+    public Downsample() : base("Downsample2", new Shaders.Downsample("_rt_Color"), SizedInternalFormat.Rgb16f, Engine.MainViewport.Size / 2, TextureMinFilter.Linear)
     {
         Priority = 0;
-    }
-
-    public override void Draw()
-    {
-        GL.Viewport(0, 0, Engine.MainViewport.Size.X / 2, Engine.MainViewport.Size.Y / 2);
-        base.Draw();
-        GL.Viewport(0, 0, Engine.MainViewport.Size.X, Engine.MainViewport.Size.Y);
     }
 }
 public class Downsample4 : ScreenspaceEffect
 {
-    public Downsample4() : base(new RenderTargetParams
-    {
-        Width = Engine.MainViewport.Size.X / 4,
-        Heigth = Engine.MainViewport.Size.Y / 4,
-        TextureParams = new TextureParams
-        {
-            Name = "_rt_Downsample4",
-            WrapMode = TextureWrapMode.ClampToEdge,
-            MinFiltering = TextureMinFilter.Linear,
-            MagFiltering = TextureMagFilter.Linear,
-            InternalFormat = SizedInternalFormat.Rgb16f
-        }
-    }, new Shaders.Downsample("_rt_Downsample"))
+    public Downsample4() : base("Downsample4", new Shaders.Downsample("_rt_Downsample2"), SizedInternalFormat.Rgb16f, Engine.MainViewport.Size / 4, TextureMinFilter.Linear)
     {
         Priority = 1;
-    }
-
-    public override void Draw()
-    {
-        GL.Viewport(0, 0, Engine.MainViewport.Size.X / 4, Engine.MainViewport.Size.Y / 4);
-        base.Draw();
-        GL.Viewport(0, 0, Engine.MainViewport.Size.X, Engine.MainViewport.Size.Y);
     }
 }
 public class Downsample8 : ScreenspaceEffect
 {
-    public Downsample8() : base(new RenderTargetParams
-    {
-        Width = Engine.MainViewport.Size.X / 8,
-        Heigth = Engine.MainViewport.Size.Y / 8,
-        TextureParams = new TextureParams
-        {
-            Name = "_rt_Downsample8",
-            WrapMode = TextureWrapMode.ClampToEdge,
-            MinFiltering = TextureMinFilter.Linear,
-            MagFiltering = TextureMagFilter.Linear,
-            InternalFormat = SizedInternalFormat.Rgb16f
-        }
-    }, new Shaders.Downsample("_rt_Downsample4"))
+    public Downsample8() : base("Downsample8", new Shaders.Downsample("_rt_Downsample4"), SizedInternalFormat.Rgb16f, Engine.MainViewport.Size / 8, TextureMinFilter.Linear)
     {
         Priority = 2;
-    }
-
-    public override void Draw()
-    {
-        GL.Viewport(0, 0, Engine.MainViewport.Size.X / 8, Engine.MainViewport.Size.Y / 8);
-        base.Draw();
-        GL.Viewport(0, 0, Engine.MainViewport.Size.X, Engine.MainViewport.Size.Y);
     }
 }

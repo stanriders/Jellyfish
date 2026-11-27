@@ -9,19 +9,7 @@ public class SMAAEnabled() : ConVar<bool>("mat_smaa_enabled", true);
 
 public class SMAAEdgeDetection : ScreenspaceEffect
 {
-    public SMAAEdgeDetection() : base(new RenderTargetParams
-    {
-        Width = Engine.MainViewport.Size.X,
-        Heigth = Engine.MainViewport.Size.Y,
-        TextureParams = new TextureParams
-        {
-            Name = "_rt_SMAAEdgeDetection",
-            WrapMode = TextureWrapMode.ClampToEdge,
-            MinFiltering = TextureMinFilter.Linear,
-            MagFiltering = TextureMagFilter.Linear,
-            InternalFormat = SizedInternalFormat.Rgba8
-        }
-    }, new EdgeDetection())
+    public SMAAEdgeDetection() : base("SMAAEdgeDetection", new EdgeDetection(), SizedInternalFormat.Rgba8, filterMode: TextureMinFilter.Linear)
     {
         ClearColor = new Color4<Rgba>(0, 0, 0, 1);
         Priority = 101; // must be after the Combine
@@ -46,19 +34,7 @@ public class SMAAEdgeDetection : ScreenspaceEffect
 
 public class SMAABlendingWeightCalculation : ScreenspaceEffect
 {
-    public SMAABlendingWeightCalculation() : base(new RenderTargetParams
-    {
-        Width = Engine.MainViewport.Size.X,
-        Heigth = Engine.MainViewport.Size.Y,
-        TextureParams = new TextureParams
-        {
-            Name = "_rt_SMAABlendingWeightCalculation",
-            WrapMode = TextureWrapMode.ClampToEdge,
-            MinFiltering = TextureMinFilter.Linear,
-            MagFiltering = TextureMagFilter.Linear,
-            InternalFormat = SizedInternalFormat.Rgba8
-        }
-    }, new BlendingWeightCalculation())
+    public SMAABlendingWeightCalculation() : base("SMAABlendingWeightCalculation", new BlendingWeightCalculation(), SizedInternalFormat.Rgba8, filterMode: TextureMinFilter.Linear)
     {
         ClearColor = new Color4<Rgba>(0, 0, 0, 1);
         Priority = 102;
@@ -83,19 +59,7 @@ public class SMAABlendingWeightCalculation : ScreenspaceEffect
 
 public class SMAANeighborhoodBlending : ScreenspaceEffect
 {
-    public SMAANeighborhoodBlending() : base(new RenderTargetParams
-    {
-        Width = Engine.MainViewport.Size.X,
-        Heigth = Engine.MainViewport.Size.Y,
-        TextureParams = new TextureParams
-        {
-            Name = "_rt_SMAANeighborhoodBlending",
-            WrapMode = TextureWrapMode.ClampToEdge,
-            MinFiltering = TextureMinFilter.Linear,
-            MagFiltering = TextureMagFilter.Linear,
-            InternalFormat = SizedInternalFormat.Rgb8
-        }
-    }, new NeighborhoodBlending())
+    public SMAANeighborhoodBlending() : base("SMAANeighborhoodBlending", new NeighborhoodBlending(), SizedInternalFormat.Rgb8, filterMode: TextureMinFilter.Linear)
     {
         ClearColor = new Color4<Rgba>(0, 0, 0, 1);
         Priority = 103;
