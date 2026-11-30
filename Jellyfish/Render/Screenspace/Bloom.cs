@@ -8,14 +8,14 @@ public class BloomStrength() : ConVar<float>("mat_bloom_strength", 0.04f);
 
 public class Upsample4 : ScreenspaceEffect
 {
-    public Upsample4() : base("Upsample4", new Shaders.Bloom("_rt_Downsample8", 1f), SizedInternalFormat.Rgb16f, Engine.MainViewport.Size / 4, TextureMinFilter.Linear)
+    public Upsample4() : base("Upsample4", new Shaders.Bloom("_rt_Downsample8", "_rt_Downsample4"), SizedInternalFormat.Rgb16f, Engine.MainViewport.Size / 4, TextureMinFilter.Linear)
     {
         Priority = 10;
     }
 }
 public class Upsample2 : ScreenspaceEffect
 {
-    public Upsample2() : base("Upsample2", new Shaders.Bloom("_rt_Upsample4", 0.1f), SizedInternalFormat.Rgb16f, Engine.MainViewport.Size / 2, TextureMinFilter.Linear)
+    public Upsample2() : base("Upsample2", new Shaders.Bloom("_rt_Upsample4", "_rt_Downsample2"), SizedInternalFormat.Rgb16f, Engine.MainViewport.Size / 2, TextureMinFilter.Linear)
     {
         Priority = 11;
     }
@@ -23,26 +23,11 @@ public class Upsample2 : ScreenspaceEffect
 public partial class Bloom : ScreenspaceEffect
 {
     [ConVar("mat_bloom_enabled", true)]
-    private partial bool Enabled { get; set; }
+    protected override partial bool Enabled { get; set; }
 
-    public Bloom() : base("Bloom", new Shaders.Bloom("_rt_Upsample2", 0.01f), SizedInternalFormat.Rgb16f)
+    public Bloom() : base("Bloom", new Shaders.Bloom("_rt_Upsample2", null), SizedInternalFormat.Rgb16f)
     {
         Priority = 12;
-    }
-
-    public override void Draw()
-    {
-        if (!Enabled)
-        {
-            Buffer.Bind(FramebufferTarget.DrawFramebuffer);
-
-            GL.ClearColor(Color4.Black);
-            GL.Clear(ClearBufferMask.ColorBufferBit);
-
-            Buffer.Unbind();
-            return;
-        }
-
-        base.Draw();
+        ClearColor = Color4.Black;
     }
 }

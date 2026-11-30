@@ -1,7 +1,5 @@
 ﻿using Jellyfish.Console;
-using Jellyfish.Debug;
 using OpenTK.Graphics.OpenGL;
-using OpenTK.Mathematics;
 using Jellyfish.Render.Shaders;
 
 namespace Jellyfish.Render.Screenspace;
@@ -14,30 +12,11 @@ public class GtaoThickness() : ConVar<float>("mat_gtao_thickness", 5.0f);
 public partial class AmbientOcclusion : ScreenspaceEffect
 {
     [ConVar("mat_gtao_enabled", true)]
-    private partial bool Enabled { get; set; }
-
+    protected override partial bool Enabled { get; set; }
 
     public AmbientOcclusion() : base("Gtao", new Shaders.AmbientOcclusion(), SizedInternalFormat.R8, filterMode: TextureMinFilter.Linear)
     {
         Priority = 0;
-    }
-
-    public override void Draw()
-    {
-        using var _ = new PerformanceMeasure("AmbientOcclusion.Draw");
-
-        if (!Enabled)
-        {
-            Buffer.Bind(FramebufferTarget.DrawFramebuffer);
-
-            GL.ClearColor(Color4.White);
-            GL.Clear(ClearBufferMask.ColorBufferBit);
-
-            Buffer.Unbind();
-            return;
-        }
-
-        base.Draw();
     }
 }
 

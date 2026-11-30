@@ -8,27 +8,12 @@ namespace Jellyfish.Render.Screenspace;
 public partial class Reflections : ScreenspaceEffect
 {
     [ConVar("mat_sslr_enabled", true)]
-    private partial bool Enabled { get; set; }
+    protected override partial bool Enabled { get; set; }
 
     public Reflections() : base("Reflections", new ScreenspaceReflections(), SizedInternalFormat.Rgba16f, filterMode: TextureMinFilter.Linear)
     {
         Priority = 0;
-    }
-
-    public override void Draw()
-    {
-        if (!Enabled)
-        {
-            Buffer.Bind(FramebufferTarget.DrawFramebuffer);
-
-            GL.ClearColor(Color4.Black);
-            GL.Clear(ClearBufferMask.ColorBufferBit);
-
-            Buffer.Unbind();
-            return;
-        }
-
-        base.Draw();
+        ClearColor = Color4.Black;
     }
 }
 public class ReflectionsBlurX : ScreenspaceEffect

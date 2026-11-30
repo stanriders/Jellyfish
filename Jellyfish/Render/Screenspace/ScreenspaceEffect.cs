@@ -14,6 +14,7 @@ public abstract class ScreenspaceEffect
     protected Color4<Rgba> ClearColor { get; init; } = new Color4<Rgba>(1.0f, 1.0f, 1.0f, 1.0f);
     private Vector2i Size { get; }
     public int Priority { get; protected init; } = int.MaxValue;
+    protected virtual bool Enabled { get; set; } = true;
 
     protected ScreenspaceEffect(string rtName, Shader shader, SizedInternalFormat format, Vector2i? size = null, TextureMinFilter filterMode = TextureMinFilter.Nearest)
     {
@@ -46,18 +47,22 @@ public abstract class ScreenspaceEffect
 
         GL.ClearColor(ClearColor);
         GL.Clear(ClearBufferMask.ColorBufferBit);
-        GL.Disable(EnableCap.DepthTest);
-        GL.PolygonMode(TriangleFace.FrontAndBack, PolygonMode.Fill);
 
-        if (Size != Engine.MainViewport.Size)
-            GL.Viewport(0, 0, Size.X, Size.Y);
+        if (Enabled)
+        {
+            GL.Disable(EnableCap.DepthTest);
+            GL.PolygonMode(TriangleFace.FrontAndBack, PolygonMode.Fill);
 
-        Shader.Bind();
-        CommonShapes.DrawQuad();
-        Shader.Unbind();
+            if (Size != Engine.MainViewport.Size)
+                GL.Viewport(0, 0, Size.X, Size.Y);
 
-        if (Size != Engine.MainViewport.Size)
-            GL.Viewport(0, 0, Engine.MainViewport.Size.X, Engine.MainViewport.Size.Y);
+            Shader.Bind();
+            CommonShapes.DrawQuad();
+            Shader.Unbind();
+
+            if (Size != Engine.MainViewport.Size)
+                GL.Viewport(0, 0, Engine.MainViewport.Size.X, Engine.MainViewport.Size.Y);
+        }
 
         Buffer.Unbind();
     }

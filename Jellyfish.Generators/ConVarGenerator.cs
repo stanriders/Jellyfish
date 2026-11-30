@@ -161,6 +161,9 @@ public sealed class ConVarGenerator : IIncrementalGenerator
             _ => "private",
         };
 
+        if (symbol.IsOverride)
+            access += " override";
+
         return symbol.IsStatic ? $"{access} static" : access;
     }
 
