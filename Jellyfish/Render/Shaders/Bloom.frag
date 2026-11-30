@@ -1,17 +1,18 @@
 #version 460
-layout(binding=0) uniform sampler2D scene;
+layout(binding=0) uniform sampler2D scene;   // smaller level being upsampled
+layout(binding=1) uniform sampler2D current; // same-size downsample level to combine with
 
 out vec3 FragColor;
 in vec2 TexCoords;
 
-uniform float filterRadius;
+uniform float filterRadius; // in texels of the source (smaller) level
+uniform int hasCurrent;
 
 void main()
 {
     vec2 texelSize = 1.0 / vec2(textureSize(scene, 0));
 
-    // The filter kernel is applied with a radius, specified in texture
-    // coordinates, so that the radius will vary across mip resolutions.
+    // Radius is in source texels, so the footprint scales with each mip level
     float x = (texelSize * filterRadius).x;
     float y = (texelSize * filterRadius).y;
 
@@ -36,11 +37,15 @@ void main()
     //  1   | 1 2 1 |
     // -- * | 2 4 2 |
     // 16   | 1 2 1 |
-    vec3 upsample = vec3(0);
-    upsample = e*4.0;
+    vec3 upsample = e*4.0;
     upsample += (b+d+f+h)*2.0;
     upsample += (a+c+g+i);
     upsample *= 1.0 / 16.0;
 
-    FragColor = vec3(upsample);
+    // Average with the same-size level so the sharp core survives;
+    // 0.5 keeps the total energy at 1 across the chain
+    if (hasCurrent != 0)
+        upsample = mix(texture(current, TexCoords).rgb, upsample, 0.5);
+
+    FragColor = upsample;
 }

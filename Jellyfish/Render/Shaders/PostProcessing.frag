@@ -153,7 +153,7 @@ void main()
     }
     */
     vec3 bloomColor = texture(bloomTexture, TexCoords).rgb;
-    screen += bloomColor * bloomStrength;
+    screen = mix(screen, bloomColor, bloomStrength);
 
     float exposure = texelFetch(exposureTexture, ivec2(0), 0).r;
     vec3 exposedColor = screen * exposure;

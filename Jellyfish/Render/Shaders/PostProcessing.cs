@@ -104,7 +104,7 @@ public class PostProcessing : Shader
         BindTexture(4, _rtExposure);
 
         SetInt("isEnabled", isEnabled ? 1 : 0);
-        SetFloat("bloomStrength", ConVarStorage.Get<float>("mat_bloom_strength"));
+        SetFloat("bloomStrength", ConVarStorage.Get<bool>("mat_bloom_enabled") ? ConVarStorage.Get<float>("mat_bloom_strength") : 0.0f);
         SetInt("toneMappingMode", 2);
         //SetVector2("uCameraParams", new Vector2(Engine.MainViewport.NearPlane, Engine.MainViewport.FarPlane));
     }
