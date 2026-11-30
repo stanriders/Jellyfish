@@ -2,6 +2,5 @@
   "Shader": "Main",
   "Diffuse": "pot2.jpg",
   "Normal": "pot2_normal.jpg",
-  "Phong": true,
-  "PhongExponent": "10"
+  "MetalRoughness": "pot2_mr.jpg"
 }

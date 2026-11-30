@@ -2,6 +2,6 @@
   "Shader": "Main",
   "Diffuse": "chain.png",
   "Normal": "chain_normal.jpg",
-  "Phong": true,
-  "PhongExponent": "40"
+  "MetalRoughness": "chain_mr.jpg",
+  "Cutout": true
 }

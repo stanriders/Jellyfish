@@ -2,5 +2,6 @@
   "Shader": "Main",
   "Diffuse": "flowers1.png",
   "Normal": "flowers1_normal.jpg",
-  "Phong": false,
+  "MetalRoughness": "flowers_mr.jpg",
+  "Cutout": true
 }

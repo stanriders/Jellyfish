@@ -2,6 +2,5 @@
   "Shader": "Main",
   "Diffuse": "tile.png",
   "Normal": "tile_normal.png",
-  "MetalRoughness": "tiles_metallic.png",
-  "Phong": true
+  "MetalRoughness": "tiles_metallic.png"
 }
