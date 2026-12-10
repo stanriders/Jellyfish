@@ -57,12 +57,7 @@ public sealed class ImguiController : IDisposable, IInputHandler
         WidgetManager.Init();
 
         var io = ImGui.GetIO();
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-        {
-            // todo: figure out why linux hates fonts
-            io.Fonts.AddFontFromFileTTF("fonts/Roboto-Regular.ttf", 15f);
-        }
-
+        io.Fonts.AddFontFromFileTTF("fonts/Roboto-Regular.ttf", 15f);
         io.Fonts.AddFontDefault();
         io.DisplaySize = new Vector2(800, 600);
         io.DisplayFramebufferScale = new Vector2(1);
